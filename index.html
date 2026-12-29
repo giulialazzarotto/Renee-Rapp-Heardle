@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halsey Heardle</title>
+<title>Reneé Rapp Heardle</title>
 <style>
-  :root{--bg:#0d0b10;--card:#1a1620;--line:#2e2836;--txt:#f1ecf6;--mut:#9c93a8;--acc:#e0457b;--acc2:#7a5cff;
-    --ok:#2fb55d;--alb:#d9a91a;--bad:#d14343;--skip:#3a3540}
+  :root{--bg:#0a0e16;--card:#151b27;--line:#273044;--txt:#eef3fb;--mut:#8e9ab0;--acc:#5aa9ff;--acc2:#c7e3ff;
+    --ok:#2fb55d;--alb:#d9a91a;--bad:#d14343;--skip:#323a4a}
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(circle at 50% -20%,#3a1430 0,var(--bg) 60%);color:var(--txt);
+  body{margin:0;background:radial-gradient(circle at 50% -20%,#1d3354 0,var(--bg) 60%);color:var(--txt);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
   header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);max-width:640px;margin:0 auto}
   h1{font-size:1.35rem;margin:0;letter-spacing:.5px}
@@ -18,25 +18,25 @@
   main{max-width:640px;margin:0 auto;padding:16px 18px 40px}
   .modes{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
   .mode{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-weight:600}
-  .mode.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .mode.on{background:var(--acc);color:#06121f;border-color:var(--acc)}
   .sub{text-align:center;color:var(--mut);font-size:.9rem;margin:4px 0 14px}
   .rows{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
   .row{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;align-items:center;padding:0 12px;font-size:.92rem;gap:8px}
   .row.ok{background:var(--ok);border-color:var(--ok)} .row.alb{background:var(--alb);border-color:var(--alb);color:#1a1300}
   .row.bad{background:var(--bad);border-color:var(--bad)} .row.skip{background:var(--skip);color:var(--mut)}
   .bar{position:relative;height:14px;background:var(--card);border:1px solid var(--line);border-radius:7px;overflow:hidden}
-  .seg{position:absolute;top:0;bottom:0;background:#3b2a45}
+  .seg{position:absolute;top:0;bottom:0;background:#23344d}
   .prog{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--acc2),var(--acc));width:0}
   .tick{position:absolute;top:0;bottom:0;width:1px;background:#556}
   .times{display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem;margin:5px 0 14px}
-  .play{display:block;margin:0 auto 16px;width:62px;height:62px;border-radius:50%;border:none;background:var(--acc);color:#fff;font-size:1.5rem;cursor:pointer}
+  .play{display:block;margin:0 auto 16px;width:62px;height:62px;border-radius:50%;border:none;background:var(--acc);color:#06121f;font-size:1.5rem;cursor:pointer}
   .play:disabled{opacity:.4;cursor:wait}
   .search{position:relative}
   .search input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1rem}
   .search input:focus{outline:2px solid var(--acc)}
   .sug{position:absolute;left:0;right:0;bottom:100%;margin-bottom:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:240px;overflow:auto;display:none;z-index:5}
   .sug div{padding:9px 14px;cursor:pointer;border-bottom:1px solid var(--line);font-size:.92rem}
-  .sug div small{color:var(--mut)} .sug div.act,.sug div:hover{background:#2b2232}
+  .sug div small{color:var(--mut)} .sug div.act,.sug div:hover{background:#1f2a3c}
   .actions{display:flex;justify-content:space-between;margin-top:10px;gap:10px}
   .btn{flex:1;padding:11px;border-radius:10px;border:none;font-weight:700;cursor:pointer;font-size:.95rem}
   .skipb{background:var(--skip);color:var(--txt)} .guessb{background:var(--ok);color:#fff}
@@ -51,13 +51,13 @@
   .stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px;margin:10px 0}
   .stats b{display:block;font-size:1.5rem}
   .dist div{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:.85rem}
-  .dist span.b{background:var(--acc);color:#fff;padding:2px 6px;border-radius:4px;min-width:22px;text-align:right}
+  .dist span.b{background:var(--acc);color:#06121f;padding:2px 6px;border-radius:4px;min-width:22px;text-align:right}
 </style>
 </head>
 <body>
 <header>
   <button class="hbtn" id="helpBtn">Como jogar</button>
-  <h1>halsey <span>heardle</span></h1>
+  <h1>reneé rapp <span>heardle</span></h1>
   <button class="hbtn" id="statsBtn">Stats</button>
 </header>
 <main>
@@ -94,11 +94,11 @@
     <p id="countdown" style="margin-top:10px"></p>
   </div>
 </main>
-<footer>Áudio: prévias de 30 s da Apple Music / iTunes. Projeto de fã, sem afiliação com a Halsey ou suas gravadoras. Seu progresso fica salvo só no seu navegador.</footer>
+<footer>Áudio: prévias de 30 s da Apple Music / iTunes. Projeto de fã, sem afiliação com a Reneé Rapp ou suas gravadoras. Seu progresso fica salvo só no seu navegador.</footer>
 
 <dialog id="help">
   <h3>Como jogar</h3>
-  <p>Ouça o trecho e adivinhe a música da Halsey em 6 tentativas. Cada erro ou pulo libera um trecho maior: 0,1 s · 1 s · 2 s · 4 s · 10 s · 15 s.</p>
+  <p>Ouça o trecho e adivinhe a música da Reneé Rapp em 6 tentativas. Cada erro ou pulo libera um trecho maior: 0,1 s · 1 s · 2 s · 4 s · 10 s · 15 s.</p>
   <p>🟩 acertou · 🟨 música do mesmo álbum · 🟥 errou · ⬛ pulou</p>
   <p>Tem uma música nova todo dia à meia-noite (horário local) e um modo prática ilimitado.</p>
   <button class="btn guessb" onclick="this.closest('dialog').close()">BORA!</button>
@@ -111,31 +111,22 @@
 </dialog>
 
 <script>
-const GAME="Halsey Heardle", ARTIST="Halsey", SEARCH_ARTIST="Halsey", ARTIST_RX=/halsey/i, KEY="hh_";
+const GAME="Reneé Rapp Heardle", ARTIST="Reneé Rapp", SEARCH_ARTIST="Renee Rapp", ARTIST_RX=/rapp/i, KEY="rr_";
 const SITE_URL=location.protocol.startsWith("http")?location.origin+location.pathname:"";
-const ALBUMS={
- R93:"Room 93 (EP)",BL:"BADLANDS",HFK:"hopeless fountain kingdom",MANIC:"Manic",
- IICHL:"If I Can't Have Love, I Want Power",TGI:"The Great Impersonator",SG:"Singles & parcerias"};
+const ALBUMS={E2E:"Everything to Everyone (EP)",SA:"Snow Angel",BM:"BITE ME",SG:"Singles & trilhas"};
 const SONGS=[
- ["Ghost","BL"],["Hurricane","BL"],["Is There Somewhere","R93"],["Trouble","R93"],["Empty Gold","R93"],
- ["Castle","BL"],["Hold Me Down","BL"],["New Americana","BL"],["Drive","BL"],["Roman Holiday","BL"],
- ["Colors","BL"],["Coming Down","BL"],["Haunting","BL"],["Control","BL"],["Young God","BL"],
- ["Gasoline","BL"],["Strange Love","BL"],["I Walk the Line","BL"],
- ["100 Letters","HFK"],["Eyes Closed","HFK"],["Heaven in Hiding","HFK"],["Alone","HFK"],["Now or Never","HFK"],
- ["Sorry","HFK"],["Good Mourning","HFK"],["Lie","HFK"],["Walls Could Talk","HFK"],["Bad at Love","HFK"],
- ["Hopeless","HFK"],["Strangers","HFK"],["Angel on Fire","HFK"],["Devil in Me","HFK"],["Him & I","HFK"],
- ["Ashley","MANIC"],["clementine","MANIC"],["Graveyard","MANIC"],["You should be sad","MANIC"],
- ["Forever ... (is a long time)","MANIC"],["I HATE EVERYBODY","MANIC"],["3am","MANIC"],["Without Me","MANIC"],
- ["Finally // beautiful stranger","MANIC"],["killing boys","MANIC"],["More","MANIC"],["Still Learning","MANIC"],["929","MANIC"],
- ["The Tradition","IICHL"],["Bells in Santa Fe","IICHL"],["Easier than Lying","IICHL"],["Lilith","IICHL"],
- ["Girl is a Gun","IICHL"],["You asked for this","IICHL"],["Darling","IICHL"],["1121","IICHL"],["honey","IICHL"],
- ["Whispers","IICHL"],["I am not a woman, I'm a god","IICHL"],["The Lighthouse","IICHL"],
- ["Lonely is the Muse","TGI"],["Panic Attack","TGI"],["Ego","TGI"],["Lucky","TGI"],["Hometown","TGI"],
- ["Dog Years","TGI"],["Darwinism","TGI"],["The End","TGI"],
- ["Closer","SG"],["Eastside","SG"],["Nightmare","SG"],["Not Afraid Anymore","SG"],["Die 4 Me","SG"],["So Good","SG"],["Be Kind","SG"]
+ ["Everything to Everyone","E2E"],["In the Kitchen","E2E"],["Colorado","E2E"],["Don't Tell My Mom","E2E"],
+ ["What Can I Do","E2E"],["Too Well","E2E"],["Moon","E2E"],["Bruises","E2E"],
+ ["Talk Too Much","SA"],["I Hate Boston","SA"],["Poison Poison","SA"],["Gemini Moon","SA"],["Snow Angel","SA"],
+ ["So What Now","SA"],["The Wedding Song","SA"],["Pretty Girls","SA"],["Tummy Hurts","SA"],["I Wish","SA"],
+ ["Willow","SA"],["23","SA"],["Messy","SA"],["I Do","SA"],["Swim","SA"],
+ ["Leave Me Alone","BM"],["Mad","BM"],["Why Is She Still Here?","BM"],["Sometimes","BM"],["Kiss It Kiss It","BM"],
+ ["Good Girl","BM"],["I Can't Have You Around Me Anymore","BM"],["Shy","BM"],["At Least I'm Hot","BM"],
+ ["I Think I Like You Better When You're Gone","BM"],["That's So Funny","BM"],["You'd Like That Wouldn't You","BM"],
+ ["Tattoos","SG"],["Not My Fault","SG"],["World Burn","SG"]
 ];
 const CLIPS=[0.1,1,2,4,10,15], MAXT=6;
-const EPOCH=new Date(2026,11,1); // jogo #1 = 01/12/2026
+const EPOCH=new Date(2026,11,29); // jogo #1 = 29/12/2026
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\(.*?\)|\[.*?\]/g,"").replace(/[^a-z0-9]/g,"");
 let mode="daily", st, audio=new Audio(), raf=null, track=null, sel=-1;
@@ -144,37 +135,27 @@ function rng(seed){return()=>{seed=(seed*1664525+1013904223)%4294967296;return s
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function dayNum(){const d=new Date();d.setHours(0,0,0,0);return Math.round((d-EPOCH)/864e5)+1}
 function dailyIndex(){
-  const order=SONGS.map((_,i)=>i), r=rng(20240527);
+  const order=SONGS.map((_,i)=>i), r=rng(19990805);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   const n=dayNum()-1; return order[((n%order.length)+order.length)%order.length];
 }
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 
-function pickBest(data,title){
-  const t=norm(title);
-  const res=((data&&data.results)||[]).filter(r=>r.previewUrl&&ARTIST_RX.test(r.artistName||""));
-  return res.find(r=>norm(r.trackName)===t)||res.find(r=>norm(r.trackName).startsWith(t))||res.find(r=>norm(r.trackName).includes(t))||null;
+function fetchTrack(title,cb){
+  const name="cb"+Date.now()+Math.floor(Math.random()*1e4), s=document.createElement("script");
+  const timer=setTimeout(()=>{cleanup();cb(null)},10000);
+  function cleanup(){clearTimeout(timer);delete window[name];s.remove()}
+  window[name]=data=>{cleanup();
+    const t=norm(title);
+    const res=(data.results||[]).filter(r=>r.previewUrl&&ARTIST_RX.test(r.artistName||""));
+    const best=res.find(r=>norm(r.trackName)===t)||res.find(r=>norm(r.trackName).startsWith(t))||res.find(r=>norm(r.trackName).includes(t));
+    cb(best||null)};
+  s.src="https://itunes.apple.com/search?media=music&entity=song&limit=25&country=BR&term="+encodeURIComponent(SEARCH_ARTIST+" "+title)+"&callback="+name;
+  s.onerror=()=>{cleanup();cb(null)};
+  document.head.appendChild(s);
 }
-function jsonp(url){return new Promise((ok,fail)=>{
-  const name="cb"+Date.now()+Math.floor(Math.random()*1e6), s=document.createElement("script");
-  const timer=setTimeout(()=>{clean();fail(new Error("timeout"))},8000);
-  function clean(){clearTimeout(timer);delete window[name];s.remove()}
-  window[name]=d=>{clean();ok(d)}; s.onerror=()=>{clean();fail(new Error("jsonp"))};
-  s.src=url+"&callback="+name; document.head.appendChild(s);
-})}
-async function getJSON(url){
-  try{const r=await fetch(url);if(!r.ok)throw new Error(r.status);return await r.json()}
-  catch(e){return await jsonp(url)}
-}
-async function fetchTrack(title,cb){
-  let netOk=false;
-  for(const c of ["BR","US"]){
-    const url="https://itunes.apple.com/search?media=music&entity=song&limit=50&country="+c+"&term="+encodeURIComponent(SEARCH_ARTIST+" "+title);
-    try{const d=await getJSON(url);netOk=true;const b=pickBest(d,title);if(b){cb(b);return}}catch(e){}
-  }
-  cb(null,netOk?"notfound":"network");
-}
+
 function newState(idx){return{idx,guesses:[],done:false,won:false}}
 function start(){
   stop(); track=null; $("play").disabled=true; $("msg").textContent="Carregando música…";
@@ -187,12 +168,10 @@ function start(){
     save("last",i); st=newState(i); $("sub").textContent="Modo prática · ilimitado";
   }
   render();
-  fetchTrack(SONGS[st.idx][0],(t,err)=>{
-    if(!t){$("msg").textContent=(err==="network"?"Não consegui acessar o iTunes. A rede pode estar bloqueando (ex.: rede da empresa). Tente pelo celular/4G.":"Não achei a prévia dessa música. ")+(mode==="practice"&&err!=="network"?"Tentando outra…":"");
-      if(mode==="practice"&&err!=="network")setTimeout(start,1200);
-      if(mode==="daily"&&err==="notfound"){st.idx=(st.idx+1)%SONGS.length;save("daily",st);setTimeout(start,1200)}
+  fetchTrack(SONGS[st.idx][0],t=>{
+    if(!t){$("msg").textContent="Não consegui carregar o áudio (verifique a internet). "+(mode==="practice"?"Tentando outra…":"");
       if(mode==="practice")setTimeout(start,1200);return}
-    track=t; audio.src=t.previewUrl; audio.preload="auto"; audio.load();
+    track=t; audio.src=t.previewUrl; audio.preload="auto";
     $("play").disabled=false; $("msg").textContent=st.done?"":"Aperte ▶ para ouvir o trecho";
     render();
   });
@@ -205,27 +184,15 @@ function drawBar(){
   if(!st.done)CLIPS.forEach(c=>{const t=document.createElement("div");t.className="tick";t.style.left=(c/max*100)+"%";bar.appendChild(t)});
   $("tMax").textContent=fmt(clipLen());
 }
-let playing=false;
 function play(){
-  if(!track)return; if(playing){stop();return}
-  const lim=clipLen(), max=st.done?30:16;
-  $("msg").textContent="Carregando…";
-  const go=()=>{
-    try{audio.currentTime=0}catch(e){}
-    audio.play().then(()=>{playing=true;$("play").textContent="■";$("msg").textContent=st.done?"":"🎧";
-      let t0=null;
-      const tick=now=>{
-        if(audio.currentTime>0&&t0===null)t0=now;
-        const t=t0===null?0:Math.max(audio.currentTime,(now-t0)/1000);
-        $("prog").style.width=Math.min(t,lim)/max*100+"%";$("tNow").textContent=fmt(Math.min(t,lim));
-        if(t>=lim||audio.ended){stop();return} raf=requestAnimationFrame(tick)};
-      raf=requestAnimationFrame(tick);
-    }).catch(e=>{$("msg").textContent="Não foi possível tocar ("+(e&&e.name||"erro")+"). Toque de novo no ▶."});
-  };
-  if(audio.readyState>=3)go();
-  else{audio.addEventListener("canplay",go,{once:true});audio.load();}
+  if(!track)return; if(!audio.paused){stop();return}
+  audio.currentTime=0; const lim=clipLen(), max=st.done?30:16;
+  audio.play().then(()=>{$("play").textContent="■";
+    const tick=()=>{const t=audio.currentTime;$("prog").style.width=Math.min(t,lim)/max*100+"%";$("tNow").textContent=fmt(Math.min(t,lim));
+      if(t>=lim||audio.ended){stop();return} raf=requestAnimationFrame(tick)}; tick();
+  }).catch(()=>{$("msg").textContent="O navegador bloqueou o áudio, tente de novo."});
 }
-function stop(){playing=false;audio.pause();cancelAnimationFrame(raf);$("play").textContent="▶";$("prog").style.width="0";$("tNow").textContent="0:00.0"}
+function stop(){audio.pause();cancelAnimationFrame(raf);$("play").textContent="▶";$("prog").style.width="0";$("tNow").textContent="0:00.0"}
 
 function submit(kind){
   if(st.done||!track)return; stop();
